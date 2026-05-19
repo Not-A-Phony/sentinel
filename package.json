@@ -1,0 +1,17 @@
+{
+  "name": "sentinel",
+  "version": "0.0.1",
+  "description": "Real-time AI threat intelligence and intervention platform for Reddit communities",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@devvit/cli": "^0.12.23",
+    "@devvit/tsconfig": "^0.12.23",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@devvit/public-api": "^0.12.23"
+  }
+}

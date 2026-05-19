@@ -1,0 +1,10 @@
+{
+  "extends": "@devvit/tsconfig",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "jsx": "react-jsx",
+    "jsxImportSource": "@devvit/public-api"
+  },
+  "include": ["./src/**/*"]
+}
