@@ -1,11 +1,11 @@
 import { Devvit, useState, useInterval } from '@devvit/public-api';
 import { RedisStore } from '../storage/RedisStore.js';
-import { Incident } from '../types/index.js';
+import type { Incident } from '../types/index.js';
 import { IncidentCard } from './components/IncidentCard.js';
 
 export const DashboardApp = (context: Devvit.Context) => {
   const { redis, reddit, ui } = context;
-  const [incidents, setIncidents] = useState<Incident[]>([]);
+  const [incidents, setIncidents] = useState<any[]>([]);
   const [lastUpdated, setLastUpdated] = useState<number>(Date.now());
 
   const fetchIncidents = async () => {
@@ -53,7 +53,7 @@ export const DashboardApp = (context: Devvit.Context) => {
 
   const resolveIncident = async (threadId: string) => {
     try {
-      const incident = incidents.find(i => i.threadId === threadId);
+      const incident = incidents.find((i: any) => i.threadId === threadId);
       if (incident) {
         incident.state = 'RESOLVED';
         const store = new RedisStore(redis);
@@ -84,23 +84,21 @@ export const DashboardApp = (context: Devvit.Context) => {
         <text size="small" color="gray">Live Updates</text>
       </hstack>
       
-      <scrollview>
-        <vstack gap="medium">
-          {incidents.length === 0 ? (
-            <text color="gray">No active threats detected.</text>
-          ) : (
-            incidents.map(incident => (
-              <IncidentCard 
-                incident={incident} 
-                onLockThread={lockThread} 
-                onRemovePost={removePost}
-                onStickyWarning={stickyWarning}
-                onResolve={resolveIncident}
-              />
-            ))
-          )}
-        </vstack>
-      </scrollview>
+      <vstack gap="medium">
+        {incidents.length === 0 ? (
+          <text color="gray">No active threats detected.</text>
+        ) : (
+          incidents.map((incident: any) => (
+            <IncidentCard 
+              incident={incident} 
+              onLockThread={lockThread} 
+              onRemovePost={removePost}
+              onStickyWarning={stickyWarning}
+              onResolve={resolveIncident}
+            />
+          ))
+        )}
+      </vstack>
     </vstack>
   );
 };

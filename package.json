@@ -1,17 +1,20 @@
 {
-  "name": "sentinel",
-  "version": "0.0.1",
+  "name": "sentinel-intel",
+  "version": "0.0.0",
   "description": "Real-time AI threat intelligence and intervention platform for Reddit communities",
   "type": "module",
   "engines": {
     "node": ">=20.0.0"
   },
   "devDependencies": {
-    "@devvit/cli": "^0.12.23",
-    "@devvit/tsconfig": "^0.12.23",
-    "typescript": "^5.3.3"
+    "@devvit/cli": "0.12.24",
+    "@devvit/tsconfig": "0.12.24",
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.6"
   },
   "dependencies": {
-    "@devvit/public-api": "^0.12.23"
-  }
+    "@devvit/public-api": "0.12.24"
+  },
+  "private": true,
+  "license": "BSD-3-Clause"
 }

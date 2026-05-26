@@ -1,4 +1,4 @@
-import { ThreatScorePayload, IncidentState } from '../types/index.js';
+import type { ThreatScorePayload, IncidentState } from '../types/index.js';
 
 export class RiskEngine {
   computeScore(
@@ -23,7 +23,8 @@ export class RiskEngine {
       // Scale velocity up to ensure we don't drop threats if AI fails
       overallRisk = velocityScore;
     } else {
-      let finalThreat = (aiToxicity * 0.45) + (finalFraudRisk * 0.55) + linkRisk;
+      // Give fraud a much higher weight to ensure it pops up 
+      let finalThreat = (aiToxicity * 0.4) + (finalFraudRisk * 0.8) + linkRisk;
       overallRisk = Math.min(100, Math.round(finalThreat));
       
       // Ensure velocity still plays a role if needed, or if overallRisk is low but velocity is very high

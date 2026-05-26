@@ -1,5 +1,5 @@
 import { Devvit } from '@devvit/public-api';
-import { Incident } from '../../types/index.js';
+import type { Incident } from '../../types/index.js';
 
 interface Props {
   incident: Incident;
@@ -10,7 +10,7 @@ interface Props {
 }
 
 export const IncidentCard = ({ incident, onLockThread, onRemovePost, onStickyWarning, onResolve }: Props) => {
-  const color = incident.state === 'ACTIVE' ? 'red' : 'orange';
+  const color = incident.state === 'CRITICAL' ? 'red' : 'orange';
 
   return (
     <vstack padding="medium" backgroundColor={color} cornerRadius="medium" gap="small">

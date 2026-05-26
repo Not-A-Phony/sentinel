@@ -1,7 +1,7 @@
 import { Devvit } from '@devvit/public-api';
 import { RedisStore } from '../storage/RedisStore.js';
 
-export const onReportCreate = async (event: any, context: Devvit.Context) => {
+export const onReportCreate = async (event: any, context: any) => {
   const threadId = event.target?.postId || event.target?.id; 
   const text = event.report?.reason;
   if (!threadId) return;

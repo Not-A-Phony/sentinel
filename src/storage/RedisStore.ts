@@ -1,12 +1,12 @@
-import { RedisClient } from '@devvit/public-api';
-import { Incident } from '../types/index.js';
+import type { RedisClient } from '@devvit/public-api';
+import type { Incident } from '../types/index.js';
 
 export class RedisStore {
   constructor(private redis: RedisClient) {}
 
   async incrementCommentVelocity(threadId: string): Promise<number> {
     const key = `thread:${threadId}:v_cnt`;
-    const count = await this.redis.incr(key);
+    const count = await this.redis.incrBy(key, 1);
     if (count === 1) {
       await this.redis.expire(key, 3600); // 1 hour TTL
     }
@@ -20,7 +20,7 @@ export class RedisStore {
 
   async incrementReportVelocity(threadId: string): Promise<number> {
     const key = `thread:${threadId}:r_cnt`;
-    const count = await this.redis.incr(key);
+    const count = await this.redis.incrBy(key, 1);
     if (count === 1) {
       await this.redis.expire(key, 3600); // 1 hour TTL
     }
@@ -32,12 +32,12 @@ export class RedisStore {
     return val ? parseInt(val, 10) : 0;
   }
 
-  async saveIncident(incident: Incident): Promise<void> {
+  async saveIncident(incident: any): Promise<void> {
     await this.redis.set(`incident:${incident.threadId}`, JSON.stringify(incident));
     // 7 days TTL for historical record
     await this.redis.expire(`incident:${incident.threadId}`, 86400 * 7); 
     
-    if (incident.state === 'ACTIVE' || incident.state === 'ELEVATING') {
+    if (incident.state === 'CRITICAL' || incident.state === 'ELEVATING' || incident.state === 'WATCH') {
       await this.redis.zAdd('dashboard:active', { member: incident.threadId, score: incident.score.overallRisk });
     } else if (incident.state === 'RESOLVED') {
       await this.redis.zRem('dashboard:active', [incident.threadId]);

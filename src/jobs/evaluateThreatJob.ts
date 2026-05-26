@@ -17,7 +17,7 @@ function calculateTrustScore(user: any): number {
   return multiplier;
 }
 
-export const evaluateThreatJob = async (event: any, context: Devvit.Context) => {
+export const evaluateThreatJob = async (event: any, context: any) => {
   const { redis, reddit } = context;
   const threadId = event.data?.threadId;
   const text = event.data?.text || '';

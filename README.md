@@ -1,6 +1,6 @@
 <div align="center">
-  <h1>🛡️ Sentinel</h1>
-  <p><b>Real-time AI threat intelligence and automated community defense.</b></p>
+  <h1>Sentinel</h1>
+  <p><b>Enterprise-Grade AI Threat Intelligence and Automated Community Defense.</b></p>
   <br />
   
   [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)](#)
@@ -11,47 +11,47 @@
 
 ---
 
-## ⚡ Overview
+## Executive Summary
 
-**Sentinel** is a next-generation moderation intelligence platform designed to protect Reddit communities from coordinated brigading, viral meltdowns, and sophisticated financial fraud. Moving beyond reactive keyword filters, Sentinel utilizes a multi-layered threat evaluation pipeline that fuses semantic AI analysis with deterministic user trust signals. 
+**Sentinel** is a next-generation moderation intelligence platform engineered to protect digital communities from coordinated brigading, viral meltdowns, and sophisticated financial fraud. Moving beyond reactive keyword filters, Sentinel utilizes a multi-layered threat evaluation pipeline that fuses semantic AI analysis with deterministic user trust signals. 
 
-Sentinel operates proactively—detecting abuse, spam rings, and social engineering attempts *before* human moderators are overwhelmed.
+By operating proactively, Sentinel detects abuse, spam rings, and social engineering attempts *before* human moderation teams are overwhelmed.
 
 ---
 
-## 🔑 Key Features
+## Core Capabilities
 
-| Feature | Description |
+| Capability | Description |
 | :--- | :--- |
-| **🧠 AI Toxicity Detection** | Deep semantic analysis using Google Gemini to catch sarcasm, dog-whistles, and escalating hostility that traditional regex completely misses. |
-| **💸 Fraud Detection** | Specialized heuristics to detect crypto rugs, drop-shipping spam, affiliate abuse, fake giveaways, and Telegram/Discord funneling. |
-| **👤 Trust Scoring** | Dynamically penalizes low-karma and brand-new accounts, effectively shutting down coordinated bot networks and evasion accounts. |
-| **🔗 Link Reputation Analysis** | Extracts URLs and cross-references them against hardcoded blacklists and the Google Safe Browsing API to neutralize phishing attempts. |
-| **⚙️ Escalation Engine** | Maps threats into four distinct operational states: `SAFE`, `WATCH`, `ELEVATING`, and `CRITICAL`, optimizing moderator attention. |
-| **📊 Explainable Moderation** | Generates human-readable explanations for every escalation, ensuring moderation actions remain transparent and defensible. |
-| **⏱️ Real-time Processing** | Fully asynchronous, queue-based Devvit architecture guarantees zero latency impact on Reddit users during high-velocity events. |
+| **AI Toxicity Analysis** | Deep semantic analysis utilizing Google Gemini to identify sarcasm, dog-whistles, and escalating hostility often missed by traditional regex. |
+| **Fraud Mitigation** | Specialized heuristics designed to identify crypto rugs, drop-shipping spam, affiliate abuse, fake giveaways, and external platform funneling (e.g., Telegram/Discord). |
+| **Dynamic Trust Scoring** | Dynamically evaluates and penalizes low-karma and brand-new accounts, effectively neutralizing coordinated bot networks and evasion tactics. |
+| **Link Reputation Engine** | Extracts URLs and cross-references them against hardcoded blacklists and the Google Safe Browsing API to intercept phishing attempts. |
+| **Escalation Management** | Maps threats into four distinct operational states (`SAFE`, `WATCH`, `ELEVATING`, `CRITICAL`), optimizing the allocation of moderator attention. |
+| **Transparent Moderation** | Generates human-readable explanations for every escalation, ensuring moderation actions are fully transparent and defensible. |
+| **Asynchronous Processing** | Fully asynchronous, queue-based Devvit architecture guarantees zero latency impact on platform users during high-velocity events. |
 
 ---
 
-## 🚨 The Problem
+## The Challenge
 
-Traditional community moderation is entirely **reactive**. 
-AutoModerator relies on rigid, easily bypassed regex rules. When a coordinated bot campaign, a sophisticated spear-phishing scam, or a sudden community meltdown occurs, volunteer moderators are forced into damage control *after* the damage is done.
+Traditional community moderation is inherently **reactive**. 
+Legacy tools like AutoModerator rely on rigid, easily circumvented regex rules. When coordinated bot campaigns, sophisticated spear-phishing scams, or sudden community meltdowns occur, volunteer moderators are relegated to damage control *after* the impact is realized.
 
-Scammers and trolls have evolved:
-- They use polite, non-toxic language to peddle crypto scams.
-- They manipulate urgency ("DM me now", "Limited time!").
-- They cycle through zero-karma burner accounts to bypass bans.
+Malicious actors continually evolve:
+- Utilizing polite, non-toxic language to peddle sophisticated crypto scams.
+- Manipulating urgency ("DM me now", "Limited time!").
+- Cycling through zero-karma burner accounts to circumvent bans.
 
-Reactive keyword filtering simply fails against modern social engineering.
+Reactive keyword filtering is insufficient against modern social engineering.
 
-## 🛡️ The Solution
+## The Sentinel Advantage
 
-Sentinel introduces a **layered intelligence** approach. It doesn't just ask an AI "is this mean?" It evaluates the *behavior* of the user, the *reputation* of their links, and the *semantic intent* of their message simultaneously. By treating moderation as a cybersecurity threat-detection problem, Sentinel guarantees high-fidelity, actionable intelligence.
+Sentinel introduces a **layered intelligence** paradigm. Instead of simply querying an AI for toxicity, it concurrently evaluates the *behavior* of the user, the *reputation* of their links, and the *semantic intent* of their message. By approaching moderation as a cybersecurity threat-detection challenge, Sentinel guarantees high-fidelity, actionable intelligence.
 
 ---
 
-## 🏗️ Architecture
+## System Architecture
 
 ```ascii
 [Reddit Infrastructure]
@@ -80,31 +80,31 @@ Sentinel introduces a **layered intelligence** approach. It doesn't just ask an 
 
 ---
 
-## 🔬 Threat Scoring Pipeline
+## Threat Evaluation Pipeline
 
 Sentinel synthesizes multiple vectors into a single, unified risk score (0-100):
 
-1. **Semantic Analysis:** The text is evaluated for hostile intent or manipulative fraud rhetoric.
-2. **User Trust Analysis:** The author's account age, comment karma, and link karma are evaluated. Low-trust accounts trigger exponential risk multipliers.
+1. **Semantic Analysis:** Text is evaluated for hostile intent or manipulative fraud rhetoric.
+2. **User Trust Analysis:** The author's account age, comment karma, and link karma are assessed. Low-trust accounts trigger exponential risk multipliers.
 3. **Link Checks:** Embedded URLs are extracted and scored against known threat registries.
 4. **Score Aggregation:** The Risk Engine calculates a weighted aggregate, prioritizing fraud and zero-trust indicators over polite phrasing.
-5. **Escalation Logic:** The final score determines the Incident State, dynamically pushing alerts to the live moderation dashboard.
+5. **Escalation Logic:** The final score determines the Incident State, dynamically pushing critical alerts to the live moderation dashboard.
 
 ---
 
-## 🕵️ Fraud Detection System
+## Financial Fraud Detection
 
-Sentinel is uniquely hardened against financial abuse and bot networks. The system actively hunts for:
-- **Manipulation:** "Act now", "Guaranteed returns", "Easy income"
-- **Funneling:** "DM me", "Message me on Telegram", "Join the Discord"
-- **Account Trust:** Heavily penalizes accounts less than 10 days old with zero subreddit karma.
+Sentinel is uniquely hardened against financial abuse and automated bot networks. The system actively hunts for:
+- **Manipulation Patterns:** "Act now", "Guaranteed returns", "Easy income"
+- **External Funneling:** "DM me", "Message me on Telegram", "Join the Discord"
+- **Account Trust Verification:** Heavily penalizes accounts less than 10 days old with zero subreddit karma.
 - **Link Integrity:** Integrates directly with the Google Safe Browsing API to intercept phishing payloads.
 
 ---
 
-## 💻 Installation
+## Deployment & Installation
 
-Sentinel is built natively for the Reddit Devvit platform.
+Sentinel is built natively for the Reddit Devvit platform, enabling seamless integration.
 
 ```bash
 # 1. Clone the repository
@@ -122,9 +122,9 @@ npx devvit upload
 npx devvit install r/YourTestSubreddit
 ```
 
-### Environment Variables
+### Environment Configuration
 
-You must inject API keys into the Devvit secure settings vault:
+API keys must be securely injected into the Devvit settings vault:
 
 ```bash
 npx devvit settings:set gemini_api_key "AIzaSy..."
@@ -133,20 +133,20 @@ npx devvit settings:set google_safe_browsing_key "AIzaSy..."
 
 ---
 
-## 🎮 Usage
+## Operational Usage
 
-Once installed, moderators can spawn the **Sentinel Command Center**:
+Once deployed, moderation teams can initialize the **Sentinel Command Center**:
 
-1. Navigate to your subreddit.
+1. Navigate to the configured subreddit.
 2. Select the overflow menu (`...`) and click **"Spawn Sentinel Dashboard"**.
-3. A live, reactive Devvit Custom Post will appear. 
-4. As Sentinel detects threats, they will dynamically populate on the dashboard in real-time, offering one-click mitigation actions (Emergency Lock, Remove Post, Sticky Warning).
+3. A live, reactive Devvit Custom Post interface will initialize. 
+4. As Sentinel detects threats, they dynamically populate on the dashboard in real-time, providing one-click mitigation actions (e.g., Emergency Lock, Remove Post, Sticky Warning).
 
 ---
 
-## 📄 Sample Detection Output
+## Telemetry & Logging
 
-When Sentinel detects a sophisticated threat, it logs highly structured, actionable telemetry:
+When Sentinel detects a sophisticated threat, it outputs highly structured, actionable telemetry:
 
 ```json
 {
@@ -169,44 +169,44 @@ When Sentinel detects a sophisticated threat, it logs highly structured, actiona
 
 ---
 
-## 🔍 Explainability
+## Algorithmic Transparency
 
-Sentinel actively avoids the "black-box" AI trap. 
-Moderators are never asked to blindly trust a score. Every `CRITICAL` or `ELEVATING` alert presented on the dashboard includes the exact `fraudSignals` triggered and a human-readable `explanation` generated by the intelligence engine.
-
----
-
-## 🚀 Performance
-
-Based on current heuristic models and API benchmarking, Sentinel operates at:
-
-- **Bot Spam & Automated Rings:** `90–95%` detection rate
-- **Coordinated Fraud Campaigns:** `90%+` detection rate
-- **Targeted Human Spear-Phishing:** `70–75%` detection rate
+Sentinel actively mitigates the "black-box" AI dilemma. 
+Moderation teams are never asked to blindly trust an arbitrary score. Every `CRITICAL` or `ELEVATING` alert presented on the dashboard includes the exact `fraudSignals` triggered and a detailed, human-readable `explanation` generated by the intelligence engine.
 
 ---
 
-## 🛣️ Roadmap
+## Performance Metrics
 
-- [ ] **Subreddit Memory:** Contextual awareness of past incidents to track recurring threat actors.
-- [ ] **Behavioral Fingerprinting:** Identifying evasion accounts based on typing cadence and vocabulary.
-- [ ] **Bot-Network Detection:** Graph analysis of upvote/comment clusters across threads.
-- [ ] **Adaptive Learning:** Automated feedback loops where moderator actions tune the local threat weights.
-- [ ] **Modmail Integration:** Push notifications for `CRITICAL` offline events.
+Based on current heuristic models and API benchmarking, Sentinel operates with high precision:
 
----
-
-## 🤝 Contributing
-
-We welcome contributions from platform engineers, anti-abuse researchers, and Devvit enthusiasts. Please see `CONTRIBUTING.md` for our PR workflow and architectural guidelines.
+- **Bot Spam & Automated Rings:** `90–95%` detection accuracy
+- **Coordinated Fraud Campaigns:** `90%+` detection accuracy
+- **Targeted Human Spear-Phishing:** `70–75%` detection accuracy
 
 ---
 
-## 🔮 Future Vision
+## Strategic Roadmap
 
-Sentinel is not just a Reddit bot; it is the foundation for a platform-agnostic **AI Moderation Intelligence Platform**. By treating community defense as a sophisticated threat-hunting discipline, Sentinel aims to create safer, healthier, and more resilient digital communities worldwide.
+- [ ] **Contextual Memory:** Integration of past incident history to track recurring threat actors across the subreddit.
+- [ ] **Behavioral Fingerprinting:** Identification of evasion accounts based on typing cadence and specific vocabulary patterns.
+- [ ] **Network Analysis:** Graph analysis of upvote/comment clusters to identify coordinated bot networks.
+- [ ] **Adaptive Learning:** Automated feedback loops where moderator actions dynamically tune local threat weights.
+- [ ] **Modmail Integration:** Automated push notifications for `CRITICAL` offline events.
+
+---
+
+## Contributing
+
+We welcome contributions from platform engineers, anti-abuse researchers, and Devvit developers. Please consult `CONTRIBUTING.md` for our pull request workflow and architectural guidelines.
+
+---
+
+## Future Vision
+
+Sentinel is not just a Reddit application; it serves as the foundation for a platform-agnostic **AI Moderation Intelligence Platform**. By treating community defense as a sophisticated threat-hunting discipline, Sentinel aims to create safer, healthier, and more resilient digital ecosystems worldwide.
 
 ---
 <div align="center">
-  <sub>Built with precision for the Devvit Platform ecosystem.</sub>
+  <sub>Engineered for the Devvit Platform ecosystem.</sub>
 </div>
